@@ -42,9 +42,9 @@ install(TARGETS joint_command_relay
 )
 
 # Install folders so ROS2 can find relevant files
-install(DIRECTORY launch
-                  config
-                  urdf
+install(DIRECTORY config
+                  launch
+                  model
                   rviz
         DESTINATION share/${PROJECT_NAME}
 )
