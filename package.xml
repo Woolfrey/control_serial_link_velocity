@@ -4,8 +4,8 @@
 
    <!-- Package information: -->
    <name>serial_link_velocity_control</name>
-   <version>0.0.0</version>
-   <description>Configuration and launch files to run the serial_link_action_server package with various robot models.</description>
+   <version>2.0.0</version>
+   <description>Configuration and launch files for implementing velocity control of serial link robots with RobotLibrary.</description>
    <maintainer email="jonathan.woolfrey@gmail.com">Woolfrey</maintainer>
    <license>GNU General Public Licence GPLv3</license>
 
