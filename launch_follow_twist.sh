@@ -11,7 +11,7 @@ CONFIG_DIR="${PKG_PREFIX}/share/serial_link_velocity_control/config"
 gnome-terminal -- bash -c "ros2 launch serial_link_velocity_control follow_twist.py model:=${MODEL}; exec bash"
 
 # Wait for the server to start
-sleep 1
+sleep 2
 
 # Run the client with installed parameter file paths
 ros2 run serial_link_action_client follow_twist_client \
