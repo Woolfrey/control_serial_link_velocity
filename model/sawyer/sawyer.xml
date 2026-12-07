@@ -1,0 +1,246 @@
+<!-- Rethink Robotics Sawyer                                                -->
+<!-- Position-controlled model. Structure follows iiwa14.xml:               -->
+<!--   * <general> affine servos (ctrl = joint angle, rad)                   -->
+<!--   * forcerange + actuatorfrcrange = rated joint torques (Nm)            -->
+<!--   * soft joint limits, low damping, no armature / frictionloss          -->
+<!-- Joint names (right_j0..right_j6) must match the URDF (sawyer.urdf).    -->
+
+<mujoco model="sawyer">
+
+  <compiler angle="radian" meshdir="mesh" autolimits="true"/>
+
+  <option integrator="implicitfast"/>
+
+  <default>
+    <default class="sawyer">
+      <material specular="0.5" shininess="0.25"/>
+      <joint axis="0 0 1" damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+      <default class="visual">
+        <geom group="1" type="mesh" contype="0" conaffinity="0" density="0"/>
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" rgba="0.5 0.5 0.5 1"/>
+        <default class="eef_collision">
+          <geom type="cylinder"/>
+        </default>
+      </default>
+      <!-- position servo: force = kp*(ctrl - q) - kd*qdot; kp, kd set per actuator -->
+      <general gaintype="fixed" biastype="affine"/>
+      <site size="0.001" rgba="1 0 0 1" group="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <material class="sawyer" name="red" rgba="0.5 0.1 0.1 1"/>
+    <material class="sawyer" name="black" rgba="0.2 0.2 0.2 1"/>
+    <material class="sawyer" name="white" rgba="1 1 1 1"/>
+    <material class="sawyer" name="off_white" rgba="0.792157 0.819608 0.929412 1"/>
+    <material class="sawyer" name="Mtl3" rgba="0.168627 0.152941 0.141176 1"/>
+    <material class="sawyer" name="Mtl4" rgba="1 0.403922 0.121569 1"/>
+    <material class="sawyer" name="Mtl7" rgba="0.250980 0.250980 0.250980 1"/>
+    <material class="sawyer" name="dark_black" specular="0.0" shininess="0.25" rgba="0 0 0 1"/>
+    <material class="sawyer" name="Mtl5.001" rgba="0.870588 0.309804 0.086275 1"/>
+    <material class="sawyer" name="Mtl7.001" rgba="0.698039 0.698039 0.698039 1"/>
+    <material class="sawyer" name="Mtl5.002" rgba="0.105882 0.105882 0.105882 1"/>
+    <material class="sawyer" name="Mtl6.002" rgba="0.749020 0.749020 0.749020 1"/>
+    <material class="sawyer" name="Mtl4_001" rgba="0.866667 0.905882 1 1"/>
+    <material class="sawyer" name="Mtl5_001" rgba="0.501961 0.501961 0.501961 1"/>
+
+    <mesh file="base_0.stl"/>
+    <mesh file="base_1.stl"/>
+    <mesh file="l0_0.stl"/>
+    <mesh file="l0_1.stl"/>
+    <mesh file="l0_2.stl"/>
+    <mesh file="l0_3.stl"/>
+    <mesh file="l0_4.stl"/>
+    <mesh file="l0_5.stl"/>
+    <mesh file="l0_6.stl"/>
+    <mesh file="l1_0.stl"/>
+    <mesh file="l1_1.stl"/>
+    <mesh file="l1_2.stl"/>
+    <mesh file="l2_0.stl"/>
+    <mesh file="l2_1.stl"/>
+    <mesh file="l2_2.stl"/>
+    <mesh file="l2_3.stl"/>
+    <mesh file="l2_4.stl"/>
+    <mesh file="l3_0.stl"/>
+    <mesh file="l3_1.stl"/>
+    <mesh file="l3_2.stl"/>
+    <mesh file="l3_3.stl"/>
+    <mesh file="l4_0.stl"/>
+    <mesh file="l4_1.stl"/>
+    <mesh file="l4_2.stl"/>
+    <mesh file="l4_3.stl"/>
+    <mesh file="l4_4.stl"/>
+    <mesh file="l4_5.stl"/>
+    <mesh file="l4_6.stl"/>
+    <mesh file="l4_7.stl"/>
+    <mesh file="l5_0.stl"/>
+    <mesh file="l5_1.stl"/>
+    <mesh file="l5_2.stl"/>
+    <mesh file="l5_3.stl"/>
+    <mesh file="l5_4.stl"/>
+    <mesh file="l6_0.stl"/>
+    <mesh file="l6_1.stl"/>
+    <mesh file="l6_2.stl"/>
+    <mesh file="l6_3.stl"/>
+    <mesh file="l6_4.stl"/>
+    <mesh file="l6_5.stl"/>
+    <mesh file="head_0.stl"/>
+    <mesh file="head_2.stl"/>
+    <mesh file="head_3.stl"/>
+    <mesh file="head_5.stl"/>
+    <mesh file="head_6.stl"/>
+    <mesh file="head_7.stl"/>
+    <mesh file="head_8.stl"/>
+    <mesh file="head_9.stl"/>
+  </asset>
+
+  <worldbody>
+    <!-- base: no joint, so it is welded to the world and its mass never enters the dynamics -->
+    <body name="base" childclass="sawyer">
+      <inertial mass="2.0687" pos="-0.0006241 -2.8025E-05 0.065404"
+                fullinertia="0.0067599 0.0067877 0.0074031 -4.2024E-05 -6.1904E-07 1.5888E-05"/>
+      <geom mesh="base_0" pos="-0.0748577 -1.47889e-06 0.0405905" quat="0.707025 0.707066 0.00928273 -0.00928327" material="black" class="visual"/>
+      <geom mesh="base_1" pos="0.00209455 -3.32282e-07 0.0328972" quat="0.500838 0.500983 -0.499014 0.499162" material="red" class="visual"/>
+
+      <body name="right_l0" pos="0 0 0.08">
+        <inertial mass="5.3213" pos="0.0243645 0.0109688 0.143631" quat="0.894821 0.0089945 -0.17028 0.412576"
+                  diaginertia="0.0651599 0.0510954 0.0186221"/>
+        <joint name="right_j0" range="-3.0503 3.0503" actuatorfrcrange="-80 80"/>
+        <geom mesh="l0_0" pos="-0.041642 0.0154538 0.217429" quat="1 0 0 0" material="Mtl7" class="visual"/>
+        <geom mesh="l0_1" pos="0.0499912 -0.0789091 0.173869" quat="0.320649 0.570974 0.630225 0.41712" material="off_white" class="visual"/>
+        <geom mesh="l0_2" pos="0.024971 -0.00503268 0.17074" quat="0.675041 0.0528457 0.120562 0.725942" material="red" class="visual"/>
+        <geom mesh="l0_3" pos="-0.0643166 -0.0180127 0.0551626" quat="1 0 0 0" material="Mtl4" class="visual"/>
+        <geom mesh="l0_4" pos="-0.0659443 0.0186396 0.0415433" quat="0.382852 0.915963 -0.0463352 -0.110856" material="Mtl3" class="visual"/>
+        <geom mesh="l0_5" pos="0.00893645 0.00933593 0.0795255" quat="0.587001 0.0324774 0.120626 0.79989" material="white" class="visual"/>
+        <geom mesh="l0_6" pos="0.0439995 -0.0309742 0.197475" quat="0.776409 0.25541 0.245517 0.521226" material="black" class="visual"/>
+        <geom class="collision" fromto="0 0 -0.005 0 0 0.25" size="0.07"/>
+
+        <!-- head: fixed (pan joint not simulated) -->
+        <body name="head" pos="0 0 0.2965">
+          <inertial mass="1.5795" pos="0.00532226 -2.65473e-05 0.1021"
+                    quat="0.999993 7.08384e-05 -0.00359812 -0.000626267" diaginertia="0.0118334 0.00827097 0.00496582"/>
+          <geom mesh="head_0" pos="3.68242e-08 3.69717e-08 0.00106751" quat="0.336748 0.621772 -0.336748 0.621772" material="black" class="visual"/>
+          <geom mesh="head_2" pos="0.00668247 0.0189731 0.0582451" quat="0.986066 0.152718 0.0659494 0.00118139" material="off_white" class="visual"/>
+          <geom mesh="head_3" pos="0.0121407 -0.00183255 0.0982732" quat="0.999158 -0.0408194 -0.00120281 -0.00392277" material="Mtl7" class="visual"/>
+          <geom mesh="head_5" pos="-0.00773601 -3.14409e-06 0.105345" quat="0.999841 6.3434e-05 -0.0178553 0.000221129" material="black" class="visual"/>
+          <geom mesh="head_6" pos="0.0165426 2.34547e-06 0.144332" quat="0.997763 0.000124065 -0.0668506 2.18374e-05" material="white" class="visual"/>
+          <geom mesh="head_7" pos="0.0279625 1.11373e-05 0.101268" quat="0.707094 0.707119 2.14752e-05 -2.14759e-05" material="dark_black" class="visual"/>
+          <geom mesh="head_8" pos="0.00656408 6.43292e-06 0.0385273" quat="0.998377 -0.000184467 0.0569538 2.33103e-05" material="red" class="visual"/>
+          <geom mesh="head_9" pos="0.0285267 -0.0499954 0.108127" quat="0.935604 -0.35305 -0.000272314 0.000102758" material="Mtl5.001" class="visual"/>
+          <geom class="collision" fromto="-0.005 0 0.02 -0.005 0 0.205" size="0.04"/>
+          <geom class="collision" type="box" pos="0.025 0 0.1" size="0.01 0.13 0.08"/>
+        </body>
+
+        <body name="right_l1" pos="0.081 0.05 0.237" quat="1 -1 1 1">
+          <inertial mass="4.505" pos="-0.0030849 -0.026811 0.092521" quat="0.424888 0.891987 0.132364 -0.0794294"
+                    diaginertia="0.0224339 0.0221624 0.00970971"/>
+          <joint name="right_j1" range="-3.8095 2.2736" actuatorfrcrange="-80 80"/>
+          <geom mesh="l1_0" pos="-7.62924e-06 0.016234 0.15072" quat="0.625099 0.330392 -0.330355 0.625266" material="black" class="visual"/>
+          <geom mesh="l1_1" pos="-4.43941e-06 -0.020526 0.0993499" quat="0.647451 0.283911 -0.283871 0.64778" material="red" class="visual"/>
+          <geom mesh="l1_2" pos="-3.6162e-07 -0.0600593 0.0745156" quat="0.657308 0.260642 -0.260644 0.657326" material="white" class="visual"/>
+          <geom class="collision" fromto="0 0 -0.06 0 0 0.13" size="0.068"/>
+
+          <body name="right_l2" pos="0 -0.14 0.1425" quat="1 1 0 0">
+            <inertial mass="1.745" pos="-0.00016044 -0.014967 0.13582" quat="0.707831 -0.0524761 0.0516006 0.702537"
+                      diaginertia="0.0257928 0.025506 0.00292516"/>
+            <joint name="right_j2" range="-3.0426 3.0426" actuatorfrcrange="-40 40"/>
+            <geom mesh="l2_0" pos="0.000205395 0.0117556 0.235516" quat="0.390469 0.589524 0.390435 0.589538" material="off_white" class="visual"/>
+            <geom mesh="l2_1" pos="-0.000202356 0.0116888 0.234615" quat="0.385741 0.592439 0.397335 0.585102" material="Mtl5.002" class="visual"/>
+            <geom mesh="l2_2" pos="2.11287e-09 -0.00926027 0.0590696" quat="0.704835 0.0566388 -0.0566388 0.704835" material="white" class="visual"/>
+            <geom mesh="l2_3" pos="-1.68045e-06 0.0158078 0.25849" quat="0.696291 0.123166 -0.123027 0.696329" material="black" class="visual"/>
+            <geom mesh="l2_4" pos="1.88112e-06 -0.00241704 0.135057" quat="0.706491 0.0365005 -0.0364972 0.705837" material="red" class="visual"/>
+            <geom class="collision" fromto="0 0 -0.15 0 0 0.26" size="0.055"/>
+
+            <body name="right_l3" pos="0 -0.042 0.26" quat="1 -1 0 0">
+              <inertial mass="2.5097" pos="-0.0048135 -0.0281 -0.084154" quat="0.902999 0.385391 -0.0880901 0.168247"
+                        diaginertia="0.0102404 0.0096997 0.00369622"/>
+              <joint name="right_j3" range="-3.0439 3.0439" actuatorfrcrange="-40 40"/>
+              <geom mesh="l3_0" pos="0.000862138 0.0472333 -0.0676562" quat="0.5 0.5 0.5 0.5" material="off_white" class="visual"/>
+              <geom mesh="l3_1" pos="-8.46702e-06 -0.0245261 -0.0843089" quat="0.659473 -0.25497 0.254863 0.659644" material="red" class="visual"/>
+              <geom mesh="l3_2" pos="-1.0522e-06 -0.057224 -0.0692393" quat="0.657597 -0.260017 0.259997 0.65754" material="white" class="visual"/>
+              <geom mesh="l3_3" pos="1.52431e-06 0.0144406 -0.130988" quat="-0.28536 -0.646987 0.646931 -0.285408" material="black" class="visual"/>
+              <geom class="collision" fromto="0 0 -0.115 0 0 0.03" size="0.055"/>
+
+              <body name="right_l4" pos="0 -0.125 -0.1265" quat="1 1 0 0">
+                <inertial mass="1.1136" pos="-0.00188917 0.00689948 0.134095"
+                          quat="0.803247 0.031244 -0.0298409 0.594077" diaginertia="0.0136555 0.0135498 0.00127385"/>
+                <joint name="right_j4" range="-2.9761 2.9761" actuatorfrcrange="-9 9"/>
+                <geom mesh="l4_0" pos="-0.0411375 -0.000464052 0.0778293" quat="0.999969 0.00771669 0.00129607 1.00017e-05" material="Mtl7" class="visual"/>
+                <geom mesh="l4_1" pos="-0.0385701 0.00366215 0.0873767" quat="0.99033 -0.0933349 0.0227374 -0.100095" material="black" class="visual"/>
+                <geom mesh="l4_2" pos="-0.0382874 -0.000145843 0.0849666" quat="0.999942 0.00205954 0.00652825 -0.0083094" material="Mtl6.002" class="visual"/>
+                <geom mesh="l4_3" pos="-0.0418946 0.000141893 0.0847204" quat="0.999927 -0.00508168 0.00639156 -0.00887804" material="white" class="visual"/>
+                <geom mesh="l4_4" pos="-0.0383076 -2.74416e-06 0.085686" quat="0.999922 -0.000417684 0.00545007 -0.0111922" material="off_white" class="visual"/>
+                <geom mesh="l4_5" pos="-0.00912539 0.00255069 0.196759" quat="0.74094 0.0268954 0.0683138 0.667546" material="dark_black" class="visual"/>
+                <geom mesh="l4_6" pos="0.000764156 0.0083715 0.129366" quat="0.711921 -0.0348979 0.0328464 0.700622" material="red" class="visual"/>
+                <geom mesh="l4_7" pos="0.000516548 -0.00276901 0.139519" quat="0.706517 0.0119828 -0.0144833 0.707447" material="black" class="visual"/>
+                <geom class="collision" fromto="0 0 -0.13 0 0 0.27" size="0.045"/>
+
+                <body name="right_l5" pos="0 0.031 0.275" quat="1 -1 0 0">
+                  <inertial mass="1.5625" pos="0.0061133 -0.023697 0.076416" quat="0.404076 0.9135 0.0473125 0.00158335"
+                            diaginertia="0.00474131 0.00422857 0.00190672"/>
+                  <joint name="right_j5" range="-2.9761 2.9761" actuatorfrcrange="-9 9"/>
+                  <geom mesh="l5_0" pos="0.0453238 -0.0335698 0.0824151" quat="0.707107 0.707107 0 0" material="Mtl5_001" class="visual"/>
+                  <geom mesh="l5_1" pos="-0.00501153 5.39934e-06 0.0098044" quat="0.497336 0.504005 -0.495981 0.502632" material="Mtl4_001" class="visual"/>
+                  <geom mesh="l5_2" pos="0.00930968 -0.006783 0.0173613" quat="0.870784 0.134662 0.386985 -0.271741" material="white" class="visual"/>
+                  <geom mesh="l5_3" pos="-0.000152554 -0.0166546 0.0722708" quat="0.631741 0.261534 -0.256517 0.683155" material="red" class="visual"/>
+                  <geom mesh="l5_4" pos="0.00225485 0.00942409 0.119998" quat="0.62693 0.377027 -0.331401 0.595804" material="black" class="visual"/>
+                  <geom fromto="0 0 -0.02 0 0 0.1" size="0.045" class="collision"/>
+                  <geom fromto="0 0 0.105 0 -0.082 0.105" size="0.045" class="collision"/>
+
+                  <body name="right_l6" pos="0 -0.11 0.1053" quat="0.0616248 0.06163 -0.704416 0.704416">
+                    <inertial mass="0.3292" pos="-8.0726e-06 0.0085838 -0.0049566"
+                              quat="0.479044 0.515636 -0.513069 0.491321" diaginertia="0.000360268 0.000311078 0.000214984"/>
+                    <joint name="right_j6" range="-4.7124 4.7124" actuatorfrcrange="-9 9"/>
+                    <geom mesh="l6_0" pos="-0.00361012 0.0666867 -0.00091124" quat="1 0 0 0" material="Mtl4" class="visual"/>
+                    <geom mesh="l6_1" pos="5.57386e-06 0.0660078 0.000615372" quat="0.492129 0.507749 0.490019 0.509785" material="white" class="visual"/>
+                    <geom mesh="l6_2" pos="0.00425117 0.0665509 0.00127658" quat="1 0 0 0" material="red" class="visual"/>
+                    <geom mesh="l6_3" pos="-1.03242e-08 4.28912e-08 -0.0361604" quat="0.464839 0.532846 -0.464839 0.532846" material="black" class="visual"/>
+                    <geom mesh="l6_4" pos="9.6324e-07 0.00820668 -0.0289841" quat="0.483831 0.516169 -0.515812 0.48313" material="black" class="visual"/>
+                    <geom mesh="l6_5" pos="-9.15486e-06 0.0106401 -0.00646877" quat="0.511128 0.48951 -0.488984 0.509925" material="black" class="visual"/>
+                    <geom class="eef_collision" size="0.045 0.02"/>
+                    <site name="contact_sensor" pos="0 0 0.0245" quat="0 0 0 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base" body2="right_l0"/>
+  </contact>
+
+  <!-- ctrl = joint angle (rad); forcerange = rated joint torques (Nm) -->
+  <actuator>
+    <general name="actuator1" joint="right_j0" class="sawyer" ctrlrange="-3.0503 3.0503" forcerange="-80 80"
+             gainprm="4500" biasprm="0 -4500 -450"/>
+    <general name="actuator2" joint="right_j1" class="sawyer" ctrlrange="-3.8095 2.2736" forcerange="-80 80"
+             gainprm="4500" biasprm="0 -4500 -450"/>
+    <general name="actuator3" joint="right_j2" class="sawyer" ctrlrange="-3.0426 3.0426" forcerange="-40 40"
+             gainprm="3500" biasprm="0 -3500 -350"/>
+    <general name="actuator4" joint="right_j3" class="sawyer" ctrlrange="-3.0439 3.0439" forcerange="-40 40"
+             gainprm="3500" biasprm="0 -3500 -350"/>
+    <general name="actuator5" joint="right_j4" class="sawyer" ctrlrange="-2.9761 2.9761" forcerange="-9 9"
+             gainprm="2000" biasprm="0 -2000 -200"/>
+    <general name="actuator6" joint="right_j5" class="sawyer" ctrlrange="-2.9761 2.9761" forcerange="-9 9"
+             gainprm="2000" biasprm="0 -2000 -200"/>
+    <general name="actuator7" joint="right_j6" class="sawyer" ctrlrange="-4.7124 4.7124" forcerange="-9 9"
+             gainprm="2000" biasprm="0 -2000 -200"/>
+  </actuator>
+
+  <sensor>
+    <force  name="contact_force"  site="contact_sensor"/>
+    <torque name="contact_torque" site="contact_sensor"/>
+  </sensor>
+
+  <keyframe>
+    <!-- ctrl is a position target, so it equals qpos -->
+    <key name="home" qpos="0 -1.18 0 2.18 0 0.57 3.3161" ctrl="0 -1.18 0 2.18 0 0.57 3.3161"/>
+  </keyframe>
+
+</mujoco>

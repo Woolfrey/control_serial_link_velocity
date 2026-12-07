@@ -1,0 +1,135 @@
+<!-- KUKA LBR iiwa 14 R820                                                  -->
+<!-- Position-controlled model:                                             -->
+<!--   * <general> affine servos (ctrl = joint angle, rad)                  -->
+<!--   * forcerange = rated joint torques (Nm)                              -->
+<!-- Joint/body names follow the standard iiwa ROS convention and must  -->
+<!-- match the URDF (iiwa14.urdf).                                      -->
+
+<mujoco model="iiwa14">
+
+  <compiler angle="radian" meshdir="mesh" autolimits="true" balanceinertia="true"/>
+
+  <option integrator="implicitfast"/>
+
+  <asset>
+    <material name="orange" rgba="1.0 0.423529 0.039216 1" specular="0.5" shininess="0.25"/>
+    <material name="grey"   rgba="0.4 0.4 0.4 1"           specular="0.5" shininess="0.25"/>
+
+    <mesh name="link_0" file="link_0.stl"/>
+    <mesh name="link_1" file="link_1.stl"/>
+    <mesh name="link_2" file="link_2.stl"/>
+    <mesh name="link_3" file="link_3.stl"/>
+    <mesh name="link_4" file="link_4.stl"/>
+    <mesh name="link_5" file="link_5.stl"/>
+    <mesh name="link_6" file="link_6.stl"/>
+    <mesh name="link_7" file="link_7.stl"/>
+  </asset>
+
+  <default>
+    <default class="iiwa">
+      <!-- position servo: force = kp*(ctrl - q) - kd*qdot -->
+      <general gaintype="fixed" biastype="affine" gainprm="2000" biasprm="0 -2000 -200"/>
+      <site size="0.001" rgba="1 0 0 1" group="4"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <!-- link_0: no joint, so it is welded to the world and its mass never enters the dynamics -->
+    <body name="link_0">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" material="grey" mesh="link_0"/>
+      <geom type="mesh" material="grey" mesh="link_0"/>
+
+      <body name="link_1" pos="0 0 0.1575" quat="0 0 0 1">
+        <inertial pos="-0.0035 0.001602 0.171113" mass="3.947808"
+                  quat="1 0 0 0"
+                  diaginertia="0.004554 0.004542 0.000289"/>
+        <joint name="joint_1" pos="0 0 0" axis="0 0 1" range="-2.96706 2.96706" actuatorfrcrange="-320 320"
+               damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+        <geom pos="0 0 0" quat="0 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" density="0" material="orange" mesh="link_1"/>
+        <geom pos="0 0 0" quat="0 0 0 1" type="mesh" material="orange" mesh="link_1"/>
+
+        <body name="link_2" pos="0 0 0.2025" quat="0.707107 0.707107 0 0">
+          <inertial pos="0.007671 0.166693 0.003551" mass="4.502752"
+                    quat="-0.5 0.5 0.5 0.5"
+                    diaginertia="0.000419 0.000318 0.0001"/>
+          <joint name="joint_2" pos="0 0 0" axis="0 0 1" range="-2.0944 2.0944" actuatorfrcrange="-320 320"
+                 damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" material="orange" mesh="link_2"/>
+          <geom type="mesh" material="orange" mesh="link_2"/>
+
+          <body name="link_3" pos="0 0.2045 0" quat="0.707107 -0.707107 0 0">
+            <inertial pos="-0.002246 -0.034918 0.188978" mass="2.455197"
+                      quat="0.281765 0 0 0.959483"
+                      diaginertia="0.00226257 0.00216143 0.000725"/>
+            <joint name="joint_3" pos="0 0 0" axis="0 0 1" range="-2.96706 2.96706" actuatorfrcrange="-176 176"
+                   damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+            <geom pos="0 0 0" quat="0 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" density="0" material="orange" mesh="link_3"/>
+            <geom pos="0 0 0" quat="0 0 0 1" type="mesh" material="orange" mesh="link_3"/>
+
+            <body name="link_4" pos="0 0 0.2155" quat="0.707107 -0.707107 0 0">
+              <inertial pos="0.000196 -0.052679 0.038182" mass="2.611550"
+                        quat="0.459643 0.489345 -0.523953 0.524159"
+                        diaginertia="0.05002557 0.03835718 0.01137825"/>
+              <joint name="joint_4" pos="0 0 0" axis="0 0 1" range="-2.0944 2.0944" actuatorfrcrange="-176 176"
+                     damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+              <geom pos="0 0 0" quat="0 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" density="0" material="orange" mesh="link_4"/>
+              <geom pos="0 0 0" quat="0 0 0 1" type="mesh" material="orange" mesh="link_4"/>
+
+              <body name="link_5" pos="0 -0.1845 0" quat="0.707107 0.707107 0 0">
+                <inertial pos="0.000054 -0.002367 0.004164" mass="3.410009"
+                          quat="0 0.707107 0.707107 0"
+                          diaginertia="0.002842 0.002769 0.000117"/>
+                <joint name="joint_5" pos="0 0 0" axis="0 0 1" range="-2.96706 2.96706" actuatorfrcrange="-110 110"
+                       damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" material="orange" mesh="link_5"/>
+                <geom type="mesh" material="orange" mesh="link_5"/>
+
+                <body name="link_6" pos="0 0 0.2155" quat="0.707107 0.707107 0 0">
+                  <inertial pos="0.000492 0.020190 -0.027496" mass="3.387949"
+                            quat="0.5 0.5 0.5 0.5"
+                            diaginertia="0.002809 0.002315 0.0005"/>
+                  <joint name="joint_6" pos="0 0 0" axis="0 0 1" range="-2.0944 2.0944" actuatorfrcrange="-40 40"
+                         damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" material="orange" mesh="link_6"/>
+                  <geom type="mesh" material="orange" mesh="link_6"/>
+
+                  <body name="link_7" pos="0 0.081 0" quat="0.707107 -0.707107 0 0">
+                    <inertial pos="-0.03465 -0.023242 -0.009623" mass="0.506173"
+                              quat="0.068634 0.726866 0.681943 0.043701"
+                              diaginertia="0.01091251 0.00806345 0.00280304"/>
+                    <joint name="joint_7" pos="0 0 0" axis="0 0 1" range="-3.05433 3.05433" actuatorfrcrange="-40 40"
+                           damping="0.05" margin="0.01" solreflimit="0.005 1" solimplimit="0.95 0.99 0.001"/>
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" material="grey" mesh="link_7"/>
+                    <geom type="mesh" material="grey" mesh="link_7" friction="0.0 0.0 0.0"/>
+                    <site name="contact_sensor" pos="0 0 0" class="iiwa"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- ctrl = joint angle (rad); forcerange = rated joint torques (Nm) -->
+  <actuator>
+    <general name="actuator1" joint="joint_1" class="iiwa" ctrlrange="-2.96706 2.96706" forcerange="-320 320"/>
+    <general name="actuator2" joint="joint_2" class="iiwa" ctrlrange="-2.0944 2.0944" forcerange="-320 320"/>
+    <general name="actuator3" joint="joint_3" class="iiwa" ctrlrange="-2.96706 2.96706" forcerange="-176 176"/>
+    <general name="actuator4" joint="joint_4" class="iiwa" ctrlrange="-2.0944 2.0944" forcerange="-176 176"/>
+    <general name="actuator5" joint="joint_5" class="iiwa" ctrlrange="-2.96706 2.96706" forcerange="-110 110"/>
+    <general name="actuator6" joint="joint_6" class="iiwa" ctrlrange="-2.0944 2.0944" forcerange="-40 40"/>
+    <general name="actuator7" joint="joint_7" class="iiwa" ctrlrange="-3.05433 3.05433" forcerange="-40 40"/>
+  </actuator>
+
+  <sensor>
+    <force  name="contact_force"  site="contact_sensor"/>
+    <torque name="contact_torque" site="contact_sensor"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 0.785398 0 -1.5708 0 0 0" ctrl="0 0.785398 0 -1.5708 0 0 0"/>
+  </keyframe>
+
+</mujoco>
