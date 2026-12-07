@@ -2,27 +2,30 @@
     ros__parameters:
 
         # These are for the RobotLibrary::Control class(es):
-        cartesian_velocity_gain: [10.0,  0.0,  0.0, 0.0, 0.0, 0.0,
-                                   0.0, 10.0,  0.0, 0.0, 0.0, 0.0,
-                                   0.0,  0.0, 10.0, 0.0, 0.0, 0.0,
-                                   0.0,  0.0,  0.0, 1.0, 0.0, 0.0,
-                                   0.0,  0.0,  0.0, 0.0, 1.0, 0.0,
-                                   0.0,  0.0,  0.0, 0.0, 0.0, 1.0]
+        cartesian_velocity_gain: [ 5.0,  0.0,  0.0, 0.0, 0.0, 0.0,
+                                   0.0,  5.0,  0.0, 0.0, 0.0, 0.0,
+                                   0.0,  0.0,  5.0, 0.0, 0.0, 0.0,
+                                   0.0,  0.0,  0.0, 0.5, 0.0, 0.0,
+                                   0.0,  0.0,  0.0, 0.0, 0.5, 0.0,
+                                   0.0,  0.0,  0.0, 0.0, 0.0, 0.5]
 
-        cartesian_pose_gain: [ 20.0,   0.0,   0.0,   0.0,   0.0,   0.0,
-                                0.0,  20.0,   0.0,   0.0,   0.0,   0.0,
-                                0.0,   0.0,  20.0,   0.0,   0.0,   0.0,
+        cartesian_pose_gain: [ 10.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                                0.0,  10.0,   0.0,   0.0,   0.0,   0.0,
+                                0.0,   0.0,  10.0,   0.0,   0.0,   0.0,
                                 0.0,   0.0,   0.0,   5.0,   0.0,   0.0,
                                 0.0,   0.0,   0.0,   0.0,   5.0,   0.0,
                                 0.0,   0.0,   0.0,   0.0,   0.0,   5.0]
         frequency: 500.0
-        joint_position_gains: [50.0, 50.0, 50.0, 30.0, 30.0, 10.0, 10.0]
+        joint_position_gains: [20.0, 20.0, 20.0, 15.0, 15.0, 10.0, 10.0]
         joint_velocity_gains: [10.0, 10.0, 10.0,  5.0,  5.0,  2.0,  2.0]
-        manipulability_threshold: 0.001
-        max_joint_acceleration: 10.0
+        manipulability_threshold: 0.01
+        max_joint_acceleration: 2.0
 
         # This is for the underlying QPSolver class:
         initial_barrier_scalar: 500.0
         barrier_reduction_rate: 0.001
-        step_size_tolerance: 0.05
-        max_steps: 10
+        minimum_step_size: 0.001
+        maximum_iterations: 10
+        solver_time_fraction: 0.8
+        method: "active set" # "interior point", or "active set"
+        
