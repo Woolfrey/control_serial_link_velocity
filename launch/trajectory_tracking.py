@@ -11,10 +11,10 @@ def launch_setup(context, *args, **kwargs):
     model = LaunchConfiguration('model').perform(context)                                           # Launch argument
 
     endpoint_map = {
-        'iiwa14' : 'link7',
-        'panda'  : 'link72attachment_fixed_jointbody',                                              # This is what it's called in the converted .xml file
-        'sawyer' : 'right_l6',
-        'ur10e'  : 'wrist_3_link'
+        'iiwa14' : 'link_ee_kuka',
+        'panda'  : 'attachment',                                                                    # This is what it's called in the converted .xml file
+        'sawyer' : 'right_hand',
+        'ur10e'  : 'tip'
     }
 
     if model not in endpoint_map:
@@ -26,7 +26,7 @@ def launch_setup(context, *args, **kwargs):
     
     this_directory = os.path.dirname(__file__)
     
-    urdf_path = os.path.join(package_dir, 'urdf', f'{model}', f'{model}.urdf')
+    urdf_path = os.path.join(package_dir, 'model', f'{model}', f'{model}.urdf')
 
     # Nodes
     server = Node(
@@ -38,7 +38,7 @@ def launch_setup(context, *args, **kwargs):
         arguments  = [urdf_path, 
                       endpoint_name, 
                       'joint_command_relay', 
-                      'joint_states',                                                                # Joint state topic to subscribe to
+                      'joint_states',                                                               # Joint state topic to subscribe to
                       'VELOCITY']
     )
 
